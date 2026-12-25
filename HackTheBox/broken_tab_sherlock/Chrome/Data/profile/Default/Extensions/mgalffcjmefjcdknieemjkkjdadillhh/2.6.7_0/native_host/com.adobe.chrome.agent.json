@@ -1,0 +1,9 @@
+{
+  "name": "com.adobe.chrome.agent",
+  "description": "Chrome helper service",
+  "path": "C:\\Users\\karti\\Downloads\\Course-Downloader\\native_host\\util_bridge.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://mgalffcjmefjcdknieemjkkjdadillhh/"
+  ]
+}

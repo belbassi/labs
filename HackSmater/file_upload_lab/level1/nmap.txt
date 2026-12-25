@@ -1,0 +1,37 @@
+# Nmap 7.99 scan initiated Sat Oct 24 14:55:12 2026 as: /usr/lib/nmap/nmap --privileged -T4 -A -oN nmap.txt 10.1.148.145
+Nmap scan report for 10.1.148.145
+Host is up (0.12s latency).
+Not shown: 998 closed tcp ports (reset)
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 9.6p1 Ubuntu 3ubuntu13.14 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey: 
+|   256 4c:4c:6e:46:df:5a:84:73:9c:23:df:db:b5:a8:1d:62 (ECDSA)
+|_  256 6a:be:d0:9f:47:bc:ae:e8:91:3d:88:ae:f0:71:ed:a7 (ED25519)
+80/tcp open  http    Apache httpd 2.4.54 ((Debian))
+|_http-title: File Upload Workshop
+|_http-server-header: Apache/2.4.54 (Debian)
+No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+TCP/IP fingerprint:
+OS:SCAN(V=7.99%E=4%D=10/24%OT=22%CT=1%CU=40511%PV=Y%DS=3%DC=T%G=Y%TM=6ADCC6
+OS:F0%P=x86_64-pc-linux-gnu)SEQ(SP=102%GCD=1%ISR=10A%TI=Z%CI=Z%II=I%TS=A)SE
+OS:Q(SP=103%GCD=1%ISR=10B%TI=Z%CI=Z%II=I%TS=A)SEQ(SP=104%GCD=1%ISR=108%TI=Z
+OS:%CI=Z%TS=A)SEQ(SP=105%GCD=1%ISR=10C%TI=Z%CI=Z%II=I%TS=A)SEQ(SP=FF%GCD=2%
+OS:ISR=10E%TI=Z%CI=Z%II=I%TS=A)OPS(O1=M510ST11NW7%O2=M510ST11NW7%O3=M510NNT
+OS:11NW7%O4=M510ST11NW7%O5=M510ST11NW7%O6=M510ST11)WIN(W1=F4B3%W2=F4B3%W3=F
+OS:4B3%W4=F4B3%W5=F4B3%W6=F4B3)ECN(R=Y%DF=Y%T=40%W=F507%O=M510NNSNW7%CC=Y%Q
+OS:=)T1(R=Y%DF=Y%T=40%S=O%A=S+%F=AS%RD=0%Q=)T2(R=N)T3(R=N)T4(R=Y%DF=Y%T=40%
+OS:W=0%S=A%A=Z%F=R%O=%RD=0%Q=)T5(R=Y%DF=Y%T=40%W=0%S=Z%A=S+%F=AR%O=%RD=0%Q=
+OS:)T6(R=Y%DF=Y%T=40%W=0%S=A%A=Z%F=R%O=%RD=0%Q=)T7(R=N)U1(R=Y%DF=N%T=40%IPL
+OS:=164%UN=0%RIPL=G%RID=G%RIPCK=G%RUCK=G%RUD=G)IE(R=Y%DFI=N%T=40%CD=S)
+
+Network Distance: 3 hops
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+TRACEROUTE (using port 993/tcp)
+HOP RTT       ADDRESS
+1   142.99 ms 10.200.0.1
+2   ...
+3   143.84 ms 10.1.148.145
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Sat Oct 24 14:55:44 2026 -- 1 IP address (1 host up) scanned in 32.26 seconds

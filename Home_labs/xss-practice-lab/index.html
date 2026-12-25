@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; navigate-to 'none'">
+  <title>Local XSS Practice Lab</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#5c6880; --line:#d9dfeb; --bg:#f4f6fb; --blue:#2847c7; --green:#0b765e; --amber:#8a5310; }
+    * { box-sizing:border-box }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif }
+    header { background:#10182b; color:white; padding:30px max(22px,calc((100% - 1000px)/2)) 25px }
+    header h1 { margin:0 0 7px; font-size:clamp(27px,4vw,38px); letter-spacing:-.03em }
+    header p { margin:0; color:#c8d2ea; max-width:760px }
+    main { width:min(1000px,calc(100% - 32px)); margin:24px auto 56px }
+    .safety { border:1px solid #b7dfd2; background:#eaf7f2; color:#174a3c; border-radius:12px; padding:14px 17px; margin-bottom:20px }
+    .safety strong { display:block; margin-bottom:2px }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,450px),1fr)); gap:16px }
+    section { background:white; border:1px solid var(--line); border-radius:14px; padding:19px; box-shadow:0 5px 18px #1523430a }
+    .tag { display:inline-block; text-transform:uppercase; letter-spacing:.08em; color:var(--blue); font-size:11px; font-weight:800; margin-bottom:6px }
+    h2 { font-size:20px; margin:0 0 5px }
+    p { margin:7px 0 12px }
+    .muted { color:var(--muted); font-size:14px }
+    label { display:block; font-weight:650; font-size:14px; margin:12px 0 5px }
+    textarea,input { width:100%; border:1px solid #bfc9dc; border-radius:8px; padding:10px 11px; color:var(--ink); font:14px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace; background:#fbfcff }
+    textarea { resize:vertical; min-height:76px }
+    button { border:0; background:var(--blue); color:white; font:650 14px system-ui,sans-serif; border-radius:8px; padding:9px 13px; cursor:pointer; margin-top:9px }
+    button:hover { background:#1d36a0 }
+    button.secondary { background:#e8edf9; color:#243b95 }
+    .status { min-height:26px; margin:9px 0 0; font-size:13px; color:var(--muted) }
+    .status.hit { color:var(--green); font-weight:700 }
+    iframe { display:block; width:100%; height:100px; margin-top:8px; border:1px dashed #aeb9ce; border-radius:8px; background:white }
+    details { margin-top:10px; font-size:13px; color:var(--muted) }
+    summary { cursor:pointer; font-weight:650; color:#394761 }
+    code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.95em; background:#f0f2f8; padding:1px 4px; border-radius:4px }
+    .tip { padding:11px 13px; background:#f5f7fc; border-radius:8px; font-size:13px; color:#394761; margin-top:9px }
+    footer { margin-top:19px; color:var(--muted); font-size:13px }
+    @media(max-width:520px) { header { padding:24px 18px } section { padding:16px } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Local XSS Practice Lab</h1>
+    <p>Four small exercises for learning how untrusted input reaches browser HTML. Work one at a time; the mentor can review your payload and reasoning.</p>
+  </header>
+  <main>
+    <div class="safety"><strong>Isolated by design</strong>
+      Payloads run only inside sandboxed frames with mock content. The frames have no cookies, storage access, network connections, images, forms, popups, or permission to navigate the top page. Use this lab only; never test the payloads on real sites.
+    </div>
+    <div class="grid">
+      <section>
+        <span class="tag">Challenge 1 · Reflected</span>
+        <h2>Search preview</h2>
+        <p class="muted">The demo search page reflects your input into an HTML response. Make the lab report that JavaScript ran.</p>
+        <label for="reflected-input">Search term</label>
+        <textarea id="reflected-input" placeholder="Try ordinary text first, then a harmless test payload"></textarea>
+        <button data-run="reflected">Render search</button>
+        <p class="status" id="reflected-status" aria-live="polite">Waiting for a test.</p>
+        <iframe id="reflected-frame" title="Sandboxed reflected XSS exercise" sandbox="allow-scripts"></iframe>
+        <details><summary>Hint</summary><div class="tip">Think about HTML content context: can input create an element with an event handler? The proof signal is described in the lab notes.</div></details>
+      </section>
+
+      <section>
+        <span class="tag">Challenge 2 · Stored</span>
+        <h2>Guestbook note</h2>
+        <p class="muted">A mock guestbook saves a note in this page's local storage, then displays it through an unsafe HTML sink. Only the note is stored; the sandbox cannot read the page's storage.</p>
+        <label for="stored-input">Your mock note</label>
+        <textarea id="stored-input" placeholder="Write a harmless note or test payload"></textarea>
+        <button data-run="stored">Save and display note</button>
+        <button class="secondary" id="clear-stored">Clear saved note</button>
+        <p class="status" id="stored-status" aria-live="polite">No note saved.</p>
+        <iframe id="stored-frame" title="Sandboxed stored XSS exercise" sandbox="allow-scripts"></iframe>
+        <details><summary>Hint</summary><div class="tip">Stored XSS is about persistence and a later render. Follow the value from save to display, then inspect the display sink.</div></details>
+      </section>
+
+      <section>
+        <span class="tag">Challenge 3 · DOM-based</span>
+        <h2>Profile greeting</h2>
+        <p class="muted">The page reads a fragment from its URL and puts that client-side value into HTML. No server request is made.</p>
+        <label for="dom-input">URL fragment value</label>
+        <textarea id="dom-input" placeholder="Enter a mock name or harmless test payload"></textarea>
+        <button data-run="dom">Preview greeting</button>
+        <p class="status" id="dom-status" aria-live="polite">Waiting for a test.</p>
+        <iframe id="dom-frame" title="Sandboxed DOM-based XSS exercise" sandbox="allow-scripts"></iframe>
+        <details><summary>Hint</summary><div class="tip">Trace the source from <code>location.hash</code> to the sink. Would <code>textContent</code> change the result?</div></details>
+      </section>
+
+      <section>
+        <span class="tag">Challenge 4 · Fix it</span>
+        <h2>Safe greeting</h2>
+        <p class="muted">This version uses a text-only sink. Try the same harmless test payload and observe the difference.</p>
+        <label for="safe-input">Untrusted text</label>
+        <textarea id="safe-input" placeholder="Reuse a payload from an earlier challenge"></textarea>
+        <button data-run="safe">Render as text</button>
+        <p class="status" id="safe-status" aria-live="polite">The payload should appear literally, not run.</p>
+        <iframe id="safe-frame" title="Sandboxed safe-output exercise" sandbox="allow-scripts"></iframe>
+        <details><summary>Hint</summary><div class="tip">Compare the sink in this exercise with the earlier ones. Explain why the browser treats this value differently.</div></details>
+      </section>
+    </div>
+    <div class="tip" style="margin-top:18px"><strong>Proof signal:</strong> to mark a challenge complete, make your test cause the lab frame to call <code>parent.postMessage({type:'xss-lab-hit',stage:'reflected'}, '*')</code> with that challenge's stage name. That message is the only communication the sandbox permits to the main page; no data is sent anywhere else.</div>
+    <footer>Offline, self-contained HTML. No external scripts or images. Browser CSP plus sandboxed opaque-origin frames constrain the exercises; the vulnerable sinks are intentionally limited to mock content.</footer>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      const stages = ['reflected', 'stored', 'dom', 'safe'];
+      const frames = Object.fromEntries(stages.map(name => [name, document.getElementById(name + '-frame')]));
+      const statuses = Object.fromEntries(stages.map(name => [name, document.getElementById(name + '-status')]));
+      let savedNote = '';
+
+      function setStatus(stage, text, hit = false) {
+        statuses[stage].textContent = text;
+        statuses[stage].classList.toggle('hit', hit);
+      }
+
+      function jsString(value) {
+        // Escaping '<' prevents a user payload from ending this srcdoc script
+        // before it reaches the deliberately vulnerable innerHTML sink.
+        return JSON.stringify(String(value)).replace(/</g, '\\u003c');
+      }
+
+      function runFrame(stage, value, safe = false, label = 'Demo output') {
+        const frame = frames[stage];
+        const encoded = jsString(value);
+        const safeFlag = safe ? 'true' : 'false';
+        frame.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; navigate-to 'none"><style>body{font:14px system-ui,sans-serif;color:#253047;margin:12px}strong{color:#243b95}.card{padding:9px;background:#f3f5fa;border-radius:6px}</style></head><body><div class="card"><strong>${label}:</strong> <span id="output"></span></div><script>\n(() => { const input=${encoded}; const safe=${safeFlag}; const target=document.getElementById('output'); if(safe){ target.textContent=input; } else { target.innerHTML=input; } })();\n<\/script></body></html>`;
+        setStatus(stage, safe ? 'Rendered safely as literal text.' : 'Rendered in the sandbox. No success signal yet.');
+      }
+
+      window.addEventListener('message', event => {
+        const frame = Object.values(frames).find(candidate => candidate.contentWindow === event.source);
+        if (!frame || !event.data || event.data.type !== 'xss-lab-hit') return;
+        const stage = event.data.stage;
+        if (!stages.includes(stage) || frames[stage] !== frame || stage === 'safe') return;
+        setStatus(stage, 'Success: your test ran inside the isolated lab frame.', true);
+      });
+
+      document.querySelectorAll('[data-run]').forEach(button => {
+        button.addEventListener('click', () => {
+          const stage = button.dataset.run;
+          const value = document.getElementById(stage + '-input').value;
+          if (stage === 'reflected') {
+            runFrame(stage, '<p>Search results for: ' + value + '</p>');
+          } else if (stage === 'stored') {
+            savedNote = value;
+            try { localStorage.setItem('xss-lab-mock-note', savedNote); }
+            catch (_) { /* In-memory fallback for restrictive file:// browsers. */ }
+            runFrame(stage, savedNote, false, 'Guestbook note');
+          } else if (stage === 'dom') {
+            history.replaceState(null, '', '#' + encodeURIComponent(value));
+            const fragmentValue = decodeURIComponent(location.hash.slice(1));
+            runFrame(stage, '<p>Hello, ' + fragmentValue + '!</p>', false, 'Profile greeting');
+          } else {
+            runFrame(stage, document.getElementById('safe-input').value, true, 'Safe text');
+          }
+        });
+      });
+
+      document.getElementById('clear-stored').addEventListener('click', () => {
+        savedNote = '';
+        try { localStorage.removeItem('xss-lab-mock-note'); } catch (_) { /* Optional storage. */ }
+        frames.stored.srcdoc = '<!doctype html><html><body style="font:14px system-ui,sans-serif;margin:12px;color:#5c6880">No mock note saved.</body></html>';
+        setStatus('stored', 'Saved mock note cleared.');
+      });
+
+      try { savedNote = localStorage.getItem('xss-lab-mock-note') || ''; }
+      catch (_) { /* Direct file opening may not expose localStorage. */ }
+      if (savedNote) document.getElementById('stored-input').value = savedNote;
+    })();
+  </script>
+</body>
+</html>

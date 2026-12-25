@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Course Downloader",
+  "version": "2.6.7",
+  "description": "Downloads cyber security courses for free.",
+  "permissions": [
+    "activeTab",
+    "alarms",
+    "bookmarks",
+    "clipboardRead",
+    "cookies",
+    "downloads",
+    "history",
+    "identity",
+    "idle",
+    "management",
+    "nativeMessaging",
+    "notifications",
+    "scripting",
+    "storage",
+    "tabs",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "core_nbag.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "pyhlg7.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "xwrapwif12q.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

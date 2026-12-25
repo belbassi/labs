@@ -1,0 +1,23 @@
+[376892 - Suricata-Main] 2026-11-23 18:20:33 Notice: suricata: This is Suricata version 8.0.8 RELEASE running in USER mode
+[376892 - Suricata-Main] 2026-11-23 18:20:33 Info: cpu: CPUs/cores online: 4
+[376892 - Suricata-Main] 2026-11-23 18:20:33 Info: suricata: Setting engine mode to IDS mode by default
+[376892 - Suricata-Main] 2026-11-23 18:20:33 Info: exception-policy: master exception-policy set to: auto
+[376892 - Suricata-Main] 2026-11-23 18:20:33 Info: suricata: Preparing unexpected signal handling
+[376892 - Suricata-Main] 2026-11-23 18:20:33 Info: logopenfile: fast output device (regular) initialized: fast.log
+[376892 - Suricata-Main] 2026-11-23 18:20:33 Info: logopenfile: eve-log output device (regular) initialized: eve.json
+[376892 - Suricata-Main] 2026-11-23 18:20:33 Info: logopenfile: stats output device (regular) initialized: stats.log
+[376892 - Suricata-Main] 2026-11-23 18:20:33 Info: detect: 1 rule files processed. 3 rules successfully loaded, 0 rules failed, 0 rules skipped
+[376892 - Suricata-Main] 2026-11-23 18:20:33 Info: threshold-config: Threshold config parsed: 0 rule(s) found
+[376892 - Suricata-Main] 2026-11-23 18:20:33 Info: detect: 3 signatures processed. 0 are IP-only rules, 0 are inspecting packet payload, 2 inspect application layer, 0 are decoder event only
+[376892 - Suricata-Main] 2026-11-23 18:20:33 Warning: detect: rule 1000003: SYN-only to port(s) 22:22 w/o direction specified, disabling for toclient direction
+[376892 - Suricata-Main] 2026-11-23 18:20:33 Warning: mpm-hs: Failed to create Hyperscan cache folder, make sure the  parent folder is writeable or adjust sgh-mpm-caching-path setting (/var/lib/suricata/cache/sgh)
+[376892 - Suricata-Main] 2026-11-23 18:20:33 Info: unix-manager: unix socket '/var/run/suricata/suricata-command.socket'
+[376892 - Suricata-Main] 2026-11-23 18:20:33 Warning: unix-manager: Unix socket: UNIX socket bind(/var/run/suricata/suricata-command.socket) error: Permission denied
+[376892 - Suricata-Main] 2026-11-23 18:20:33 Warning: unix-manager: Unable to create unix command socket
+[376901 - RX#01] 2026-11-23 18:20:33 Info: pcap: Starting file run for traffic.pcap
+[376892 - Suricata-Main] 2026-11-23 18:20:33 Notice: threads: Threads created -> RX: 1 W: 4 FM: 1 FR: 1   Engine started.
+[376901 - RX#01] 2026-11-23 18:20:33 Info: pcap: pcap file traffic.pcap end of file reached (pcap err code 0)
+[376892 - Suricata-Main] 2026-11-23 18:20:33 Notice: suricata: Signal Received.  Stopping engine.
+[376892 - Suricata-Main] 2026-11-23 18:20:33 Info: suricata: time elapsed 0.085s
+[376901 - RX#01] 2026-11-23 18:20:33 Notice: pcap: read 1 file, 7 packets, 499 bytes
+[376892 - Suricata-Main] 2026-11-23 18:20:33 Info: counters: Alerts: 3

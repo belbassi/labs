@@ -1,0 +1,18 @@
+# Nmap 7.991 scan initiated Fri Oct 30 13:51:30 2026 as: /usr/lib/nmap/nmap --privileged -T4 -A -oN nmap.txt 10.129.85.132
+Nmap scan report for 10.129.85.132
+Host is up (0.067s latency).
+All 1000 scanned ports on 10.129.85.132 are in ignored states.
+Not shown: 1000 closed tcp ports (reset)
+Device type: remote management|printer|general purpose|specialized
+Running: Cisco embedded, Epson embedded, Linux 2.6.X|3.X|5.X
+OS CPE: cpe:/h:cisco:4402_wireless_lan_controller cpe:/h:epson:artisan_810 cpe:/o:linux:linux_kernel:2.6.22 cpe:/o:linux:linux_kernel:2.6 cpe:/o:linux:linux_kernel:3.18 cpe:/o:linux:linux_kernel:5.8
+Too many fingerprints match this host to give specific OS details
+Network Distance: 2 hops
+
+TRACEROUTE (using port 80/tcp)
+HOP RTT       ADDRESS
+1   103.62 ms 10.10.14.1
+2   103.71 ms 10.129.85.132
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Fri Oct 30 13:51:36 2026 -- 1 IP address (1 host up) scanned in 5.89 seconds

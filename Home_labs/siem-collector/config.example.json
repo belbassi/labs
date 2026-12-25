@@ -1,0 +1,73 @@
+{
+  "state_file": "state/collector.state.json",
+  "poll_interval": 1.0,
+  "batch_size": 50,
+  "queue_size": 10000,
+  "workers": 2,
+  "max_raw_bytes": 8192,
+  "sources": [
+    {
+      "name": "suricata-eve",
+      "type": "file",
+      "path": "../suricata-practice-lab/output/eve.json",
+      "format": "json",
+      "read_from": "beginning"
+    },
+    {
+      "name": "suricata-fast",
+      "type": "file",
+      "path": "../suricata-practice-lab/output/fast.log",
+      "format": "text",
+      "read_from": "beginning"
+    },
+    {
+      "name": "auth-log",
+      "type": "file",
+      "path": "/var/log/auth.log",
+      "format": "syslog",
+      "read_from": "end",
+      "enabled": false
+    },
+    {
+      "name": "local-syslog",
+      "type": "syslog",
+      "protocol": "udp",
+      "host": "127.0.0.1",
+      "port": 5514
+    },
+    {
+      "name": "http-ingest",
+      "type": "http",
+      "host": "127.0.0.1",
+      "port": 8080,
+      "path": "/ingest",
+      "token": "change-me",
+      "max_body_bytes": 1048576
+    }
+  ],
+  "sinks": [
+    {
+      "name": "normalized-jsonl",
+      "type": "jsonl",
+      "path": "output/events.jsonl",
+      "max_bytes": 10485760,
+      "backup_count": 3
+    },
+    {
+      "name": "siem-webhook",
+      "type": "http",
+      "url": "http://127.0.0.1:9200/ingest",
+      "batch_size": 50,
+      "flush_interval": 5.0,
+      "enabled": false
+    },
+    {
+      "name": "wazuh-syslog",
+      "type": "syslog",
+      "protocol": "udp",
+      "host": "127.0.0.1",
+      "port": 5515,
+      "enabled": false
+    }
+  ]
+}
